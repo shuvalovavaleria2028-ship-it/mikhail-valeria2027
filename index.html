@@ -525,20 +525,25 @@ if (envEl) {
     }
   `;
   document.head.appendChild(stFix);
-    function fitAllHeaders(){
+      function fitAllHeaders(){
     document.querySelectorAll('.blk > div:first-child').forEach(box => {
       const s1 = box.querySelector('.tsc');
-      if (!s1) return;
-      const maxW = box.clientWidth - 16;
-      let sz = window.innerWidth <= 600 ? 46 : 58;
+      const s2 = box.querySelector('.tcp');
+      if (!s1 || !s2) return;
+      const cardW = box.parentElement.clientWidth - 24;
+      const targetW = Math.min(cardW, s2.getBoundingClientRect().width + 28);
+      let sz = 58;
       s1.style.setProperty('font-size', sz + 'px', 'important');
-      while (maxW > 0 && s1.getBoundingClientRect().width > maxW && sz > 24) {
+      while (targetW > 0 && s1.getBoundingClientRect().width > targetW && sz > 26) {
         sz -= 1;
         s1.style.setProperty('font-size', sz + 'px', 'important');
       }
     });
   }
-  setTimeout(fitAllHeaders, 120);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitAllHeaders);
+  }
+  setTimeout(fitAllHeaders, 400);
   window.addEventListener('resize', fitAllHeaders);
 })();
 </script>
