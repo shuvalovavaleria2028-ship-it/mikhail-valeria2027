@@ -525,16 +525,18 @@ if (envEl) {
     }
   `;
   document.head.appendChild(stFix);
-      function fitAllHeaders(){
-    document.querySelectorAll('.blk > div:first-child').forEach(box => {
-      const s1 = box.querySelector('.tsc');
-      const s2 = box.querySelector('.tcp');
+        function fitAllHeaders(){
+    document.querySelectorAll('.blk').forEach(card => {
+      const s1 = card.querySelector('.tsc');
+      const s2 = card.querySelector('.tcp');
       if (!s1 || !s2) return;
-      const cardW = box.parentElement.clientWidth - 24;
-      const targetW = Math.min(cardW, s2.getBoundingClientRect().width + 28);
-      let sz = 58;
+      const maxW = card.getBoundingClientRect().width - 28;
+      let sz = 56;
+      s1.style.setProperty('white-space', 'nowrap', 'important');
+      s1.style.setProperty('width', 'auto', 'important');
+      s1.style.setProperty('max-width', 'none', 'important');
       s1.style.setProperty('font-size', sz + 'px', 'important');
-      while (targetW > 0 && s1.getBoundingClientRect().width > targetW && sz > 26) {
+      while (maxW > 0 && s1.getBoundingClientRect().width > maxW && sz > 28) {
         sz -= 1;
         s1.style.setProperty('font-size', sz + 'px', 'important');
       }
@@ -543,7 +545,7 @@ if (envEl) {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(fitAllHeaders);
   }
-  setTimeout(fitAllHeaders, 400);
+  setTimeout(fitAllHeaders, 500);
   window.addEventListener('resize', fitAllHeaders);
 })();
 </script>
