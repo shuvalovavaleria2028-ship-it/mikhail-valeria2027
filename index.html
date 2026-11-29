@@ -484,7 +484,9 @@ const vig = document.querySelector('.silk-vignette'); if (vig) vig.style.display
   const main = document.getElementById('main');
   if (main) main.style.background = 'transparent';
   const hero = document.querySelector('.silk-hero');
-  if (hero) { hero.style.background = 'transparent'; hero.style.boxShadow = 'none'; hero.style.border = 'none'; }
+  if (hero) {
+  hero.style.cssText = 'background:transparent!important;box-shadow:none!important;border:none!important;height:100vh!important;min-height:100svh!important;max-height:100vh!important;padding:28px 16px 24px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
+}
   const wrap = document.querySelector('.wrap');
   if (wrap) {
     wrap.style.background = 'transparent';
