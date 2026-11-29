@@ -433,28 +433,40 @@ document.documentElement.style.overflowY = 'auto'; document.body.style.overflowY
   });
 })();
 (function(){
-  const svg = document.querySelector('.blk svg');
-  if (!svg) return;
-  const path = svg.querySelector(':scope > path');
-  const uses = svg.querySelectorAll('use');
-  if (!path || uses.length < 4) return;
-  const len = path.getTotalLength();
-
-  function exactX(targetY) {
-    let bestPt = path.getPointAtLength(0);
-    let minDiff = 9999;
-    for (let i = 0; i <= len; i += 0.5) {
-      const pt = path.getPointAtLength(i);
-      const diff = Math.abs(pt.y - targetY);
-      if (diff < minDiff) { minDiff = diff; bestPt = pt; }
+  const cImg = document.querySelector('.blk img');
+  if (!cImg) return;
+  const makeClear = () => {
+    if (cImg.dataset.done) return;
+    cImg.dataset.done = '1';
+    try {
+      const c = document.createElement('canvas');
+      c.width = cImg.naturalWidth;
+      c.height = cImg.naturalHeight;
+      if (!c.width) return;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(cImg, 0, 0);
+      const id = ctx.getImageData(0, 0, c.width, c.height);
+      const d = id.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = (d[i] + d[i+1] + d[i+2]) / 3;
+        if (lum > 220) {
+          d[i+3] = 0;
+        } else {
+          d[i] = 92; d[i+1] = 64; d[i+2] = 51;
+          d[i+3] = Math.min(255, Math.round((220 - lum) * 2.5));
+        }
+      }
+      ctx.putImageData(id, 0, 0);
+      cImg.src = c.toDataURL('image/png');
+      cImg.style.mixBlendMode = 'normal';
+    } catch (e) {
+      cImg.style.mixBlendMode = 'multiply';
     }
-    return bestPt.x.toFixed(1);
-  }
-
-   uses.item(0).setAttribute('transform', `translate(${exactX(54)}, 54) rotate(-22) scale(1.05)`);
-  uses.item(1).setAttribute('transform', `translate(${exactX(180)}, 180) scale(-1.05, 1.05) rotate(-18)`);
-  uses.item(2).setAttribute('transform', `translate(${exactX(355)}, 355) rotate(-18) scale(1.05)`);
-  uses.item(3).setAttribute('transform', `translate(${exactX(492)}, 492) scale(-1.05, 1.05) rotate(-20)`);
+  };
+  if (cImg.complete && cImg.naturalWidth) makeClear();
+  else cImg.addEventListener('load', makeClear);
 })();
 (function(){
   const img = document.querySelector('.blk img');
