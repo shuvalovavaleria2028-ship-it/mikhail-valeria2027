@@ -526,7 +526,7 @@ if (envEl) {
     }
   `;
   document.head.appendChild(stFix);
-      if (window.innerWidth <= 600) {
+      if (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth <= 600) {
     document.querySelectorAll('.blk .tsc').forEach(el => {
       const len = el.textContent.trim().length;
       const mobileSz = len > 18 ? '25px' : (len > 12 ? '32px' : '38px');
