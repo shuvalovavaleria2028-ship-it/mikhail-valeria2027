@@ -489,6 +489,12 @@ if (envCv) envCv.style.filter = 'brightness(0.76) contrast(1.08)';
   if (hero) {
   hero.style.cssText = 'background:transparent!important;box-shadow:none!important;border:none!important;height:100vh!important;min-height:100svh!important;max-height:100vh!important;padding:28px 16px 24px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
 }
+  const sTop = document.querySelector('.silk-top');
+if (sTop) sTop.style.setProperty('top', '26px', 'important');
+const sBot = document.querySelector('.silk-date, .silk-bot');
+if (sBot) sBot.style.setProperty('bottom', '48px', 'important');
+const sScr = document.querySelector('.silk-scroll');
+if (sScr) sScr.style.setProperty('bottom', '16px', 'important');
   const wrap = document.querySelector('.wrap');
   if (wrap) {
     wrap.style.background = 'transparent';
