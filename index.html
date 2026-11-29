@@ -481,14 +481,18 @@ const vig = document.querySelector('.silk-vignette'); if (vig) vig.style.display
     document.body.insertBefore(cv, document.body.firstChild);
     cv.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;filter:brightness(0.76) contrast(1.08)';
 }
-  const envCv = document.getElementById('env-canvas');
-if (envCv) envCv.style.filter = 'brightness(0.76) contrast(1.08)';
+    const envCv = document.getElementById('env-canvas');
+  if (envCv) envCv.style.setProperty('filter', 'brightness(0.76) contrast(1.08)', 'important');
   const main = document.getElementById('main');
   if (main) main.style.background = 'transparent';
   const hero = document.querySelector('.silk-hero');
   if (hero) {
-  hero.style.cssText = 'background:transparent!important;box-shadow:none!important;border:none!important;height:100vh!important;min-height:100svh!important;max-height:100vh!important;padding:28px 16px 24px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
-}
+    hero.style.cssText = 'background:transparent!important;box-shadow:none!important;border:none!important;height:100vh!important;min-height:100svh!important;max-height:100vh!important;padding:24px 16px 20px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
+    hero.querySelectorAll('div, p, span').forEach(el => {
+      el.style.setProperty('margin-top', '0px', 'important');
+      el.style.setProperty('margin-bottom', '0px', 'important');
+    });
+  }
   const sTop = document.querySelector('.silk-top');
 if (sTop) sTop.style.setProperty('top', '26px', 'important');
 const sBot = document.querySelector('.silk-date, .silk-bot');
@@ -516,7 +520,7 @@ if (sScr) sScr.style.setProperty('bottom', '16px', 'important');
 })();
   const envEl = document.getElementById('env');
 if (envEl) {
-  envEl.style.background = 'rgba(63, 76, 55, 0.55)';
+    envEl.style.background = 'rgba(32, 40, 27, 0.42)';
   envEl.style.backdropFilter = 'blur(8px)';
   envEl.style.webkitBackdropFilter = 'blur(8px)';
   envEl.addEventListener('click', () => {
