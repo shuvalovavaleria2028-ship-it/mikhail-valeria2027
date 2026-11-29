@@ -512,6 +512,37 @@ if (envEl) {
     setTimeout(() => { envEl.style.display = 'none'; }, 1100);
   }, true);
 }
+  (function(){
+  const stFix = document.createElement('style');
+  stFix.textContent = `
+    .cal { padding: 18px 8px !important; width: 100% !important; box-sizing: border-box !important; overflow: hidden !important; }
+    .cal > div { column-gap: 2px !important; padding: 0 !important; width: 100% !important; box-sizing: border-box !important; }
+    .cday { width: 100% !important; min-width: 0 !important; font-size: 14px !important; }
+    @media (max-width: 600px) {
+      .blk { padding-left: 14px !important; padding-right: 14px !important; }
+      .tsc { top: 6% !important; transform: translate(-50%, -50%) !important; }
+      .tcp { font-size: 12.5px !important; letter-spacing: 2.5px !important; padding-top: 8px !important; display: inline-block !important; }
+    }
+  `;
+  document.head.appendChild(stFix);
+
+  function fitMobileHeaders(){
+    if (window.innerWidth > 600) return;
+    document.querySelectorAll('.blk > div:first-child').forEach(box => {
+      const s1 = box.querySelector('.tsc');
+      if (!s1) return;
+      const maxW = box.clientWidth - 8;
+      let sz = s1.textContent.trim().length > 18 ? 31 : 40;
+      s1.style.setProperty('font-size', sz + 'px', 'important');
+      while (maxW > 0 && s1.getBoundingClientRect().width > maxW && sz > 22) {
+        sz -= 1;
+        s1.style.setProperty('font-size', sz + 'px', 'important');
+      }
+    });
+  }
+  setTimeout(fitMobileHeaders, 120);
+  window.addEventListener('resize', fitMobileHeaders);
+})();
 </script>
 </body>
 </html>
