@@ -251,7 +251,8 @@ html, body, #main {
   margin: 22px auto 36px !important;
   border: 1px solid rgba(255, 255, 255, 0.55) !important;
 }
-.tsc { font-size: clamp(32px, 8.2vw, 46px) !important; transform: translate(-50%, -74%) !important; width: auto !important; max-width: none !important; white-space: nowrap !important; }
+@import url('https://googleapis.com');
+.tsc { font-family: 'Great Vibes', cursive !important; font-size: clamp(36px, 9vw, 52px) !important; letter-spacing: 1.5px !important; transform: translate(-50%, -74%) !important; width: auto !important; max-width: none !important; white-space: nowrap !important; }
 </style>
 </head>
 <body>
@@ -525,28 +526,6 @@ if (envEl) {
     }
   `;
   document.head.appendChild(stFix);
-        function fitAllHeaders(){
-    document.querySelectorAll('.blk').forEach(card => {
-      const s1 = card.querySelector('.tsc');
-      const s2 = card.querySelector('.tcp');
-      if (!s1 || !s2) return;
-      const maxW = card.getBoundingClientRect().width - 28;
-      let sz = 56;
-      s1.style.setProperty('white-space', 'nowrap', 'important');
-      s1.style.setProperty('width', 'auto', 'important');
-      s1.style.setProperty('max-width', 'none', 'important');
-      s1.style.setProperty('font-size', sz + 'px', 'important');
-      while (maxW > 0 && s1.getBoundingClientRect().width > maxW && sz > 28) {
-        sz -= 1;
-        s1.style.setProperty('font-size', sz + 'px', 'important');
-      }
-    });
-  }
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(fitAllHeaders);
-  }
-  setTimeout(fitAllHeaders, 500);
-  window.addEventListener('resize', fitAllHeaders);
 })();
 </script>
 </body>
