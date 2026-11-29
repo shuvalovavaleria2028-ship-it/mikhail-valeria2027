@@ -485,33 +485,15 @@ const vig = document.querySelector('.silk-vignette'); if (vig) vig.style.display
   if (envCv) envCv.style.setProperty('filter', 'brightness(0.76) contrast(1.08)', 'important');
   const main = document.getElementById('main');
   if (main) main.style.background = 'transparent';
-        const hero = document.querySelector('.silk-hero');
+         const hero = document.querySelector('.silk-hero');
   if (hero) {
-    hero.style.cssText = 'position:relative!important;background:transparent!important;box-shadow:none!important;border:none!important;height:100svh!important;min-height:0!important;max-height:100svh!important;padding:18px 16px 18px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
+    hero.style.cssText = 'position:relative!important;background:transparent!important;box-shadow:none!important;border:none!important;height:100vh!important;min-height:0!important;max-height:100vh!important;padding:24px 16px 28px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
     hero.querySelectorAll('*').forEach(el => {
       el.style.setProperty('position', 'static', 'important');
       el.style.setProperty('margin', '0', 'important');
-      el.style.setProperty('padding-top', '0', 'important');
-      el.style.setProperty('padding-bottom', '0', 'important');
-      el.style.setProperty('transform', 'none', 'important');
-    });
-    const names = hero.querySelector('.silk-names');
-    if (names) names.style.setProperty('line-height', '0.95', 'important');
-  }
-    fixHero();
-    window.addEventListener('resize', fixHero);
-    hero.querySelectorAll('div, p, span').forEach(el => {
-      el.style.setProperty('position', 'static', 'important');
-      el.style.setProperty('margin', '0', 'important');
       el.style.setProperty('transform', 'none', 'important');
     });
   }
-  const sTop = document.querySelector('.silk-top');
-if (sTop) sTop.style.setProperty('top', '26px', 'important');
-const sBot = document.querySelector('.silk-date, .silk-bot');
-if (sBot) sBot.style.setProperty('bottom', '48px', 'important');
-const sScr = document.querySelector('.silk-scroll');
-if (sScr) sScr.style.setProperty('bottom', '16px', 'important');
   const wrap = document.querySelector('.wrap');
   if (wrap) {
     wrap.style.background = 'transparent';
