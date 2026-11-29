@@ -485,12 +485,20 @@ const vig = document.querySelector('.silk-vignette'); if (vig) vig.style.display
   if (envCv) envCv.style.setProperty('filter', 'brightness(0.76) contrast(1.08)', 'important');
   const main = document.getElementById('main');
   if (main) main.style.background = 'transparent';
-  const hero = document.querySelector('.silk-hero');
+      const hero = document.querySelector('.silk-hero');
   if (hero) {
-    hero.style.cssText = 'background:transparent!important;box-shadow:none!important;border:none!important;height:100vh!important;min-height:100svh!important;max-height:100vh!important;padding:24px 16px 20px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
+    let lastW = 0;
+    const fixHero = () => {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      hero.style.cssText = 'position:relative!important;background:transparent!important;box-shadow:none!important;border:none!important;height:' + window.innerHeight + 'px!important;min-height:0!important;max-height:' + window.innerHeight + 'px!important;padding:24px 16px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;align-items:center!important;box-sizing:border-box!important;overflow:hidden!important';
+    };
+    fixHero();
+    window.addEventListener('resize', fixHero);
     hero.querySelectorAll('div, p, span').forEach(el => {
-      el.style.setProperty('margin-top', '0px', 'important');
-      el.style.setProperty('margin-bottom', '0px', 'important');
+      el.style.setProperty('position', 'static', 'important');
+      el.style.setProperty('margin', '0', 'important');
+      el.style.setProperty('transform', 'none', 'important');
     });
   }
   const sTop = document.querySelector('.silk-top');
