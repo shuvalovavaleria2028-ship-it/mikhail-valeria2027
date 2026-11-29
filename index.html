@@ -526,6 +526,14 @@ if (envEl) {
     }
   `;
   document.head.appendChild(stFix);
+      if (window.innerWidth <= 600) {
+    document.querySelectorAll('.blk .tsc').forEach(el => {
+      const len = el.textContent.trim().length;
+      const mobileSz = len > 18 ? '25px' : (len > 12 ? '32px' : '38px');
+      el.style.setProperty('font-size', mobileSz, 'important');
+      el.style.setProperty('white-space', 'nowrap', 'important');
+    });
+  }
 })();
 </script>
 </body>
