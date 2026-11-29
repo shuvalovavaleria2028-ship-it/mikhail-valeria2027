@@ -529,7 +529,8 @@ if (envEl) {
       if (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth <= 600) {
     document.querySelectorAll('.blk .tsc').forEach(el => {
       const len = el.textContent.trim().length;
-      const mobileSz = len > 18 ? '25px' : (len > 12 ? '32px' : '38px');
+      const mobileSz = len > 18 ? '29px' : (len > 12 ? '38px' : '44px');
+el.style.setProperty('color', 'rgba(99, 115, 90, 0.28)', 'important');
       el.style.setProperty('font-size', mobileSz, 'important');
       el.style.setProperty('white-space', 'nowrap', 'important');
     });
