@@ -481,6 +481,8 @@ const vig = document.querySelector('.silk-vignette'); if (vig) vig.style.display
     document.body.insertBefore(cv, document.body.firstChild);
     cv.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:0;pointer-events:none;filter:brightness(0.76) contrast(1.08)';
 }
+  const envCv = document.getElementById('env-canvas');
+if (envCv) envCv.style.filter = 'brightness(0.76) contrast(1.08)';
   const main = document.getElementById('main');
   if (main) main.style.background = 'transparent';
   const hero = document.querySelector('.silk-hero');
